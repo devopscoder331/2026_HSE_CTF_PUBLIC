@@ -7,7 +7,7 @@
 | -------------- | ------- | -------------  | ------- | --------------------|-------------------------------| -------------------------------------|
 | vse-ctf-task1  | Легкий  | 3001 <=> 80    | Python  | Command Injection   | [CTFd](hse-ctf-task1/CTFd.md) |  [WRITEUP](hse-ctf-task1/WRITEUP.md) |
 | vse-ctf-task2  | Легкий  | 3002 <=> 80    | PHP     | PHP Injection       | [CTFd](hse-ctf-task2/CTFd.md) |  [WRITEUP](hse-ctf-task2/WRITEUP.md) |
-| vse-ctf-task3  | Средний | 3003 <=> 5000  | Python  | XSS                 | [CTFd](hse-ctf-task3/CTFd.md) |  [WRITEUP](hse-ctf-task3/WRITEUP.md) |
+| vse-ctf-task3  | Средний | 3003 <=> 5000  | Python  | IDOR + XSS          | [CTFd](hse-ctf-task3/CTFd.md) |  [WRITEUP](hse-ctf-task3/WRITEUP.md) |
 
 
 
