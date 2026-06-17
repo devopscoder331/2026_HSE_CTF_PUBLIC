@@ -1,0 +1,599 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+    color: #00ff00;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.navbar {
+    background: rgba(0, 0, 0, 0.9);
+    border-bottom: 2px solid #00ff00;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand a {
+    color: #00ff00;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #00ff00;
+    text-decoration: none;
+    transition: all 0.3s;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+}
+
+.nav-links a:hover {
+    border: 1px solid #00ff00;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.username {
+    color: #ffaa00;
+    font-weight: bold;
+}
+
+.logout {
+    color: #ff0000 !important;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    min-height: calc(100vh - 200px);
+}
+
+/* Auth pages */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.auth-box {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    padding: 3rem;
+    max-width: 450px;
+    width: 100%;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+}
+
+.auth-box h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 15px #00ff00;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #00ff00;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.form-group small {
+    display: block;
+    margin-top: 0.5rem;
+    color: #ffaa00;
+    font-size: 0.85rem;
+}
+
+.btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: #00ff00;
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn:hover {
+    background: #00cc00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.7);
+}
+
+.error {
+    background: rgba(255, 0, 0, 0.2);
+    border: 1px solid #ff0000;
+    color: #ff0000;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #888;
+}
+
+.auth-link a {
+    color: #00ff00;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* Marketplace */
+.marketplace h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 15px #00ff00;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.product-card {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+}
+
+.product-header {
+    background: rgba(0, 255, 0, 0.2);
+    padding: 1rem;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.product-body {
+    padding: 1.5rem;
+}
+
+.product-body p {
+    margin-bottom: 1rem;
+    color: #ccc;
+}
+
+.price {
+    color: #ffaa00;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.seller {
+    display: block;
+    margin-top: 1rem;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.info-box {
+    background: rgba(255, 170, 0, 0.1);
+    border: 2px solid #ffaa00;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+.info-box p {
+    color: #ffaa00;
+    margin: 0.5rem 0;
+}
+
+/* Profile */
+.profile {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.profile-header h1 {
+    text-shadow: 0 0 15px #00ff00;
+    margin-bottom: 1rem;
+}
+
+.reputation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.2rem;
+}
+
+.rep-value {
+    color: #ffaa00;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.profile-info {
+    display: grid;
+    gap: 2rem;
+}
+
+.info-card {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    padding: 2rem;
+}
+
+.info-card.private {
+    border-color: #ff00ff;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+}
+
+.info-card h3 {
+    margin-bottom: 1rem;
+    color: #00ff00;
+}
+
+.info-card.private h3 {
+    color: #ff00ff;
+}
+
+.info-card p {
+    margin: 0.5rem 0;
+    color: #ccc;
+}
+
+.notes-content {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 1.5rem;
+    border-radius: 5px;
+    color: #00ff00;
+    white-space: pre-wrap;
+    font-size: 1.1rem;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.profile-actions .btn {
+    width: auto;
+    flex: 1;
+}
+
+/* Messages */
+.messages-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.messages-header h1 {
+    text-shadow: 0 0 15px #00ff00;
+}
+
+.messages-header .btn {
+    width: auto;
+    padding: 0.75rem 2rem;
+}
+
+.chats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.chat-item {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    color: #00ff00;
+    transition: all 0.3s;
+}
+
+.chat-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+}
+
+.chat-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.chat-user {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.chat-meta {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.chat-arrow {
+    font-size: 2rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #888;
+}
+
+.empty-state p {
+    margin: 0.5rem 0;
+}
+
+/* Chat */
+.chat-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.chat-header {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header h2 {
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.chat-id {
+    color: #888;
+}
+
+.chat-messages {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    padding: 2rem;
+    min-height: 400px;
+    max-height: 600px;
+    overflow-y: auto;
+    margin-bottom: 2rem;
+}
+
+.message {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.message.own {
+    background: rgba(0, 255, 0, 0.1);
+    border: 1px solid #00ff00;
+    margin-left: 20%;
+}
+
+.message.other {
+    background: rgba(0, 100, 255, 0.1);
+    border: 1px solid #0066ff;
+    margin-right: 20%;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.message-author {
+    font-weight: bold;
+    color: #ffaa00;
+}
+
+.message-time {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.message-content {
+    color: #ccc;
+    word-wrap: break-word;
+}
+
+.empty-chat {
+    text-align: center;
+    color: #888;
+    padding: 3rem;
+}
+
+.chat-form {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.chat-form textarea {
+    width: 100%;
+    min-height: 100px;
+    margin-bottom: 1rem;
+    resize: vertical;
+}
+
+.chat-actions {
+    text-align: center;
+}
+
+.btn-link {
+    color: #00ff00;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border: 1px solid #00ff00;
+    border-radius: 5px;
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+.btn-link:hover {
+    background: rgba(0, 255, 0, 0.1);
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+/* Create chat */
+.create-chat h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 15px #00ff00;
+}
+
+.create-chat form {
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    padding: 2rem;
+}
+
+.users-list {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.users-list h3 {
+    margin-bottom: 1rem;
+    color: #00ff00;
+}
+
+.user-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem;
+    border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.user-item:last-child {
+    border-bottom: none;
+}
+
+.user-name {
+    font-weight: bold;
+}
+
+.user-rep {
+    color: #ffaa00;
+}
+
+/* Footer */
+footer {
+    background: rgba(0, 0, 0, 0.9);
+    border-top: 2px solid #00ff00;
+    padding: 2rem;
+    text-align: center;
+    color: #888;
+    margin-top: 3rem;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00ff00;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00cc00;
+}
+

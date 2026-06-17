@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CTFLink Routers{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">{% include 'includes/logo_mark.svg' %}</span>
+      <div>
+        <strong>CTFLink Routers</strong>
+        <div class="brand-sub">Веб-конфигуратор шлюза</div>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span class="status-leds" aria-hidden="true" title="индикация (учебная)">
+        <span class="led led-pwr"></span>
+        <span class="led led-wan"></span>
+        <span class="led led-wlan"></span>
+        <span class="led led-lan"></span>
+      </span>
+      <span class="pill">DIR-CTF-AX</span>
+      <span class="pill dim">LAN 192.168.0.1</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Разделы">
+      <a href="{{ url_for('index') }}" class="nav-item{% if request.endpoint == 'index' %} active{% endif %}">Статус</a>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Сервис</span>
+        <a href="{{ url_for('service_index') }}"
+           class="nav-item nav-sub{% if request.endpoint == 'service_index' %} active{% endif %}">Обзор</a>
+        <a href="{{ url_for('service_ping') }}"
+           class="nav-item nav-sub{% if request.endpoint == 'service_ping' %} active{% endif %}">Ping</a>
+        <a href="{{ url_for('service_traceroute') }}"
+           class="nav-item nav-sub{% if request.endpoint == 'service_traceroute' %} active{% endif %}">Traceroute</a>
+      </div>
+    </nav>
+
+    <main class="content">
+      {% block body %}{% endblock %}
+    </main>
+  </div>
+
+  <footer class="footer">
+    © CTFLink · учебный стенд · не используйте в продакшене
+  </footer>
+</body>
+</html>

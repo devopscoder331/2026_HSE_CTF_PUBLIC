@@ -1,0 +1,32 @@
+services:
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: hse-ctf-task2-app
+    restart: unless-stopped
+    ports:
+      - "3002:80"
+    environment:
+      # Подмените на площадке; для локальной проверки можно оставить заглушку.
+      # Если задано — entrypoint перезапишет /flag.txt; иначе в образе — src/flag.txt из сборки.
+      FLAG: "flag{REDACTED_COMPOSE}"
+    cpus: "0.2"
+    mem_limit: 128M
+    memswap_limit: 128M
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-fsS",
+          "-o",
+          "/dev/null",
+          "--max-time",
+          "5",
+          "http://127.0.0.1/?page=dashboard.php",
+        ]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 15s

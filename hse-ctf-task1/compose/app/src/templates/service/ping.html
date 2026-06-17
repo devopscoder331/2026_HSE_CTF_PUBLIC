@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Ping — CTFLink Routers{% endblock %}
+{% block body %}
+  <div class="page-hero page-hero--small">
+    <div class="page-hero-text">
+      <h1>Ping</h1>
+      <p class="lead">Проверка доступности узла по ICMP. Адрес передаётся системной утилите <code>ping</code>.</p>
+    </div>
+    <div class="page-hero-art page-hero-art--small" aria-hidden="true">
+      {% include 'includes/icon_ping.svg' %}
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Тест ping</h2>
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+    <form method="post" action="{{ url_for('service_ping') }}" class="ping-form">
+      <label for="host">Адрес назначения</label>
+      <input id="host" name="host" type="text" autocomplete="off"
+             placeholder="Например: 8.8.8.8 или example.com"
+             value="{{ host_default }}">
+      <button type="submit">Выполнить</button>
+    </form>
+  </section>
+
+  {% if output is not none %}
+  <section class="card">
+    <h2>Вывод</h2>
+    <pre class="console">{{ output }}</pre>
+  </section>
+  {% endif %}
+{% endblock %}

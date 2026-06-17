@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" width="280" height="140" role="img" aria-label="Условное изображение маршрутизатора">
+  <defs>
+    <linearGradient id="chassis" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3d4f5f"/>
+      <stop offset="100%" style="stop-color:#2a3540"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a222b"/>
+      <stop offset="100%" style="stop-color:#121820"/>
+    </linearGradient>
+  </defs>
+  <!-- корпус -->
+  <rect x="12" y="28" width="256" height="84" rx="8" fill="url(#chassis)" stroke="#5a6d7e" stroke-width="1"/>
+  <!-- лицевая панель -->
+  <rect x="22" y="38" width="236" height="64" rx="4" fill="url(#face)" stroke="#2c3844" stroke-width="1"/>
+  <!-- антенны -->
+  <path d="M68 28V12" stroke="#6b7c8f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M212 28V12" stroke="#6b7c8f" stroke-width="4" stroke-linecap="round"/>
+  <!-- WAN / WLAN / LAN подписи -->
+  <text x="40" y="58" fill="#7dd3fc" font-family="Segoe UI, sans-serif" font-size="9" font-weight="600">WAN</text>
+  <text x="118" y="58" fill="#86efac" font-family="Segoe UI, sans-serif" font-size="9" font-weight="600">WLAN</text>
+  <text x="195" y="58" fill="#fde047" font-family="Segoe UI, sans-serif" font-size="9" font-weight="600">LAN x4</text>
+  <!-- индикаторы: WAN | WLAN | LAN (мигание через CSS .router-led) -->
+  <circle class="router-led router-led--wan" cx="42" cy="78" r="4" fill="#22c55e"/>
+  <circle class="router-led router-led--wan" cx="58" cy="78" r="4" fill="#22c55e"/>
+  <circle class="router-led router-led--wlan" cx="74" cy="78" r="4" fill="#eab308"/>
+  <circle class="router-led router-led--wlan" cx="120" cy="78" r="4" fill="#38bdf8"/>
+  <circle class="router-led router-led--wlan" cx="136" cy="78" r="4" fill="#38bdf8"/>
+  <circle class="router-led router-led--wlan" cx="152" cy="78" r="4" fill="#38bdf8"/>
+  <circle class="router-led router-led--lan" cx="200" cy="78" r="4" fill="#94a3b8"/>
+  <circle class="router-led router-led--lan" cx="216" cy="78" r="4" fill="#94a3b8"/>
+  <!-- порты -->
+  <rect x="36" y="94" width="10" height="4" rx="1" fill="#475569"/>
+  <rect x="52" y="94" width="10" height="4" rx="1" fill="#475569"/>
+  <rect x="114" y="94" width="10" height="4" rx="1" fill="#475569"/>
+  <rect x="130" y="94" width="10" height="4" rx="1" fill="#475569"/>
+  <rect x="194" y="94" width="10" height="4" rx="1" fill="#475569"/>
+  <rect x="210" y="94" width="10" height="4" rx="1" fill="#475569"/>
+  <!-- плашка -->
+  <rect x="100" y="100" width="80" height="14" rx="2" fill="#0c4a6e"/>
+  <text x="140" y="110" fill="#e0f2fe" font-family="Segoe UI, sans-serif" font-size="8" font-weight="700" text-anchor="middle">CTFLink</text>
+</svg>

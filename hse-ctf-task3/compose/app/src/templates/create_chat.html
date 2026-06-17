@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}New Chat - DarkMarket{% endblock %}
+
+{% block content %}
+<div class="create-chat">
+    <h1>💬 Start New Conversation</h1>
+    
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+    
+    <form method="POST">
+        <div class="form-group">
+            <label>Select User</label>
+            <input type="text" name="recipient" list="users-list" placeholder="Enter username" required>
+            <datalist id="users-list">
+                {% for user in users %}
+                <option value="{{ user.username }}">{{ user.username }} (Rep: {{ user.reputation }})</option>
+                {% endfor %}
+            </datalist>
+            <small>⚠️ You can only initiate chats with users within 2 reputation levels if you have lower reputation</small>
+        </div>
+        
+        <button type="submit" class="btn">Create Chat</button>
+    </form>
+    
+    <div class="users-list">
+        <h3>Available Users:</h3>
+        {% for user in users %}
+        <div class="user-item">
+            <span class="user-name">{{ user.username }}</span>
+            <span class="user-rep">{{ '⭐' * user.reputation }} ({{ user.reputation }}/10)</span>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="chat-actions">
+        <a href="{{ url_for('messages_list') }}" class="btn-link">← Back to Messages</a>
+    </div>
+</div>
+{% endblock %}
+

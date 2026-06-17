@@ -1,0 +1,66 @@
+services:
+  task3-database:
+    build:
+      context: ./database
+      dockerfile: Dockerfile
+    container_name: hse-ctf-task3-database
+    environment:
+      POSTGRES_DB: dark_market
+      POSTGRES_USER: ctf_user
+      POSTGRES_PASSWORD: ctf_password
+#    volumes:
+#      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - darkmarket_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ctf_user -d dark_market"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  task3-app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: hse-ctf-task3-app
+    ports:
+      - "3003:5000"
+    environment:
+      DATABASE_URL: postgresql://ctf_user:ctf_password@task3-database:5432/dark_market
+      SECRET_KEY: ctf_secret_key_dark_market_2025
+      FLASK_ENV: production
+      HTTPONLY_COOKIE: "false"
+      FLAG: "flag{REDACTED_COMPOSE}"
+      # DEBUG_MODE: "true"  # Раскомментируйте для подробных логов при разработке
+    depends_on:
+      task3-database:
+        condition: service_healthy
+    networks:
+      - darkmarket_network
+    volumes:
+      - ./app/src:/app
+    command: >
+      sh -c "python init_db.py && python app.py"
+
+  task3-bot:
+    build:
+      context: ./bot
+      dockerfile: Dockerfile
+    container_name: hse-ctf-task3-bot
+    environment:
+      BASE_URL: http://task3-app:5000
+      BOT_USERNAME: BlackCrash
+      BOT_PASSWORD: blackcrash
+      RETRY_TIMEOUT: 60
+    depends_on:
+      - task3-app
+    networks:
+      - darkmarket_network
+    restart: unless-stopped
+
+networks:
+  darkmarket_network:
+    driver: bridge
+
+volumes:
+  postgres_data:

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Chat - DarkMarket{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <div class="chat-header">
+        <h2>💬 Chat with 
+            {% if chat.user1_id == current_user_id %}
+                {{ chat.user2.username }}
+            {% else %}
+                {{ chat.user1.username }}
+            {% endif %}
+        </h2>
+        <span class="chat-id">Chat #{{ chat.id }}</span>
+    </div>
+    
+    <div class="chat-messages">
+        {% if messages %}
+            {% for msg in messages %}
+            <div class="message {% if msg.sender_id == current_user_id %}own{% else %}other{% endif %}">
+                <div class="message-header">
+                    <span class="message-author">{{ msg.sender.username }}</span>
+                    <span class="message-time">{{ msg.timestamp.strftime('%H:%M %d/%m/%Y') if msg.timestamp else '' }}</span>
+                </div>
+                <div class="message-content">{{ msg.content|safe }}</div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-chat">No messages yet. Start the conversation!</p>
+        {% endif %}
+    </div>
+    
+    <form method="POST" action="{{ url_for('send_message', chat_id=chat.id) }}" class="chat-form">
+        <input type="hidden" name="sender_id" value="{{ current_user_id }}">
+        <textarea name="content" placeholder="Type your message..." required></textarea>
+        <button type="submit" class="btn">Send</button>
+    </form>
+    
+    <div class="chat-actions">
+        <a href="{{ url_for('messages_list') }}" class="btn-link">← Back to Messages</a>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Сервис — CTFLink Routers{% endblock %}
+{% block body %}
+  <div class="page-hero">
+    <div class="page-hero-text">
+      <h1>Сервис</h1>
+      <p class="lead">Диагностика канала: ICMP и трассировка маршрута (как в прошивках домашних маршрутизаторов).</p>
+    </div>
+    <div class="page-hero-art" aria-hidden="true">
+      {% include 'includes/router_device.svg' %}
+    </div>
+  </div>
+
+  <div class="service-cards">
+    <a class="service-card" href="{{ url_for('service_ping') }}">
+      <span class="service-card-icon">{% include 'includes/icon_ping.svg' %}</span>
+      <h2>Ping</h2>
+      <p>Проверка отклика узла по ICMP · 2 запроса · таймаут 2 с</p>
+      <span class="service-card-go">Открыть →</span>
+    </a>
+    <a class="service-card" href="{{ url_for('service_traceroute') }}">
+      <span class="service-card-icon">{% include 'includes/icon_trace.svg' %}</span>
+      <h2>Traceroute</h2>
+      <p>Цепочка hop’ов до назначения · до 12 прыжков · нумерация по IP</p>
+      <span class="service-card-go">Открыть →</span>
+    </a>
+  </div>
+{% endblock %}

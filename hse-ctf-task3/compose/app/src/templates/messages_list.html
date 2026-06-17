@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Messages - DarkMarket{% endblock %}
+
+{% block content %}
+<div class="messages">
+    <div class="messages-header">
+        <h1>💬 Messages</h1>
+        <a href="{{ url_for('create_chat') }}" class="btn">+ New Chat</a>
+    </div>
+    
+    {% if chats %}
+    <div class="chats-list">
+        {% for chat in chats %}
+        <a href="{{ url_for('chat_view', chat_id=chat.id) }}" class="chat-item">
+            <div class="chat-info">
+                <span class="chat-user">
+                    {% if chat.user1_id == session.user_id %}
+                        {{ chat.user2.username }}
+                    {% else %}
+                        {{ chat.user1.username }}
+                    {% endif %}
+                </span>
+                <span class="chat-meta">Chat #{{ chat.id }}</span>
+            </div>
+            <div class="chat-arrow">→</div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>📭 No messages yet</p>
+        <p>Start a conversation with other members!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

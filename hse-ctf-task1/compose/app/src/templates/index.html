@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Статус — CTFLink Routers{% endblock %}
+{% block body %}
+  <div class="page-hero">
+    <div class="page-hero-text">
+      <h1>Статус беспроводной сети</h1>
+      <p class="lead">Текущие параметры точки доступа и подключённые клиенты (симуляция панели роутера).</p>
+      <div class="dash-led-panel" aria-hidden="true">
+        <span class="dash-led-label">Система</span>
+        <span class="dash-led dash-on" title="Питание"></span>
+        <span class="dash-led dash-on" title="WAN"></span>
+        <span class="dash-led dash-blink" title="WLAN активность"></span>
+        <span class="dash-led dash-dim" title="WPS"></span>
+      </div>
+    </div>
+    <div class="page-hero-art" aria-hidden="true">
+      {% include 'includes/router_device.svg' %}
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Точка доступа</h2>
+    <div class="ap-visual">
+      <div class="ap-visual-badge" aria-hidden="true">{% include 'includes/icon_wifi_bars.svg' %}</div>
+      <table class="kv">
+        <tr><th>Имя сети (SSID)</th><td><code>{{ ssid }}</code></td></tr>
+        <tr><th>Версия ПО</th><td>{{ firmware }}</td></tr>
+        <tr><th>Канал</th><td>36 (5 GHz)</td></tr>
+        <tr><th>Шифрование</th><td>WPA3-SAE</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Подключённые клиенты</h2>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Устройство</th>
+            <th>MAC</th>
+            <th>IP</th>
+            <th>Уровень</th>
+            <th>Сигнал</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in clients %}
+          <tr>
+            <td>{{ c.hostname }}</td>
+            <td><code>{{ c.mac }}</code></td>
+            <td>{{ c.ip }}</td>
+            <td>
+              <span class="signal-bars" title="{{ c.signal }}">
+                {% for _ in [1, 2, 3, 4] %}
+                  <span class="bar{% if loop.index0 < c.bars %} filled{% endif %}"></span>
+                {% endfor %}
+              </span>
+            </td>
+            <td>{{ c.signal }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

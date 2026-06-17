@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="profile">
+    <div class="profile-header">
+        <h1>👤 {{ user.username }}</h1>
+        <div class="reputation">
+            <span class="rep-label">Reputation:</span>
+            <span class="rep-value">{{ user.reputation }}/10</span>
+            <span class="rep-stars">{{ '⭐' * user.reputation }}</span>
+        </div>
+    </div>
+    
+    <div class="profile-info">
+        <div class="info-card">
+            <h3>📊 Public Information</h3>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Reputation Level:</strong> {{ user.reputation }}/10</p>
+            <p><strong>Member Since:</strong> {{ user.created_at.strftime('%Y-%m-%d') if user.created_at else 'N/A' }}</p>
+            <p><strong>Status:</strong> 🟢 Active</p>
+        </div>
+        
+        {% if show_notes %}
+        <div class="info-card private">
+            <h3>🔒 Private Notes (Only You Can See This)</h3>
+            <div class="notes-content">
+                {{ user.notes if user.notes else 'No notes yet...' }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="profile-actions">
+        <a href="{{ url_for('messages_list') }}" class="btn">📨 Messages</a>
+        <a href="{{ url_for('marketplace') }}" class="btn">🛒 Marketplace</a>
+    </div>
+</div>
+{% endblock %}
+

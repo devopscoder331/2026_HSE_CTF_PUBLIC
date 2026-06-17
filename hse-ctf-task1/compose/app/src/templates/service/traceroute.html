@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Traceroute — CTFLink Routers{% endblock %}
+{% block body %}
+  <div class="page-hero page-hero--small">
+    <div class="page-hero-text">
+      <h1>Traceroute</h1>
+      <p class="lead">Трассировка маршрута к узлу. Используется утилита <code>traceroute</code> (числовой вывод, ограничение по hop’ам).</p>
+    </div>
+    <div class="page-hero-art page-hero-art--small" aria-hidden="true">
+      {% include 'includes/icon_trace.svg' %}
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Тест traceroute</h2>
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+    <form method="post" action="{{ url_for('service_traceroute') }}" class="ping-form">
+      <label for="host">Адрес назначения</label>
+      <input id="host" name="host" type="text" autocomplete="off"
+             placeholder="Например: 1.1.1.1 или example.com"
+             value="{{ host_default }}">
+      <button type="submit">Выполнить</button>
+    </form>
+  </section>
+
+  {% if output is not none %}
+  <section class="card">
+    <h2>Вывод</h2>
+    <pre class="console">{{ output }}</pre>
+  </section>
+  {% endif %}
+{% endblock %}

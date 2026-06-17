@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DarkMarket{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if session.user_id %}
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="{{ url_for('marketplace') }}">🌐 DarkMarket</a>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('marketplace') }}">Marketplace</a>
+                <a href="{{ url_for('messages_list') }}">Messages</a>
+                <a href="{{ url_for('profile', user_id=session.user_id) }}">Profile</a>
+                <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+                <span class="username">{{ session.username }}</span>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+    
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    
+    <footer>
+        <p>⚠️ DarkMarket - Anonymous Trading Platform | TOR Required | No Logs</p>
+    </footer>
+</body>
+</html>
+

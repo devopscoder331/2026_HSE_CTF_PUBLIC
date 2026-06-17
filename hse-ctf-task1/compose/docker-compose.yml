@@ -1,0 +1,28 @@
+services:
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: hse-ctf-task1-app
+    restart: unless-stopped
+    ports:
+      - "3001:5000"
+    environment:
+      # Флаг в контейнер: entrypoint.sh записывает в /app/flag.txt при старте.
+      # Локально: docker run -p 5000:5000 -e FLAG='flag{...}' <image>
+      FLAG: "flag{REDACTED_COMPOSE}"
+    cpus: "0.2"
+    mem_limit: 128M
+    memswap_limit: 128M
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=5)",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
